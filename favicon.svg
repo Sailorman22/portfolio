@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g transform="rotate(6 32 32)">
-    <rect x="11" y="3" width="42" height="58" rx="6" fill="#14213d"/>
-    <rect x="14" y="6" width="36" height="52" rx="4" fill="#fff"/>
-    <rect x="18" y="10" width="28" height="34" fill="#8ebce8"/>
-    <circle cx="32" cy="23" r="7" fill="#14213d"/>
-    <path d="M20 44c0-8 5-12 12-12s12 4 12 12z" fill="#14213d"/>
-    <rect x="18" y="44" width="28" height="10" fill="#bf5700"/>
-  </g>
+  <defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7af0ff"/><stop offset=".4" stop-color="#6f8bff"/><stop offset=".7" stop-color="#c084ff"/><stop offset="1" stop-color="#ff8fc7"/></linearGradient></defs>
+  <rect x="10" y="2" width="44" height="60" rx="8" fill="url(#f)"/>
+  <rect x="14.500" y="6.500" width="35" height="51" rx="4.500" fill="#0b0d14"/>
+  <circle cx="32" cy="25" r="8" fill="#fff"/><path d="M18 50c0-10 6-14 14-14s14 4 14 14z" fill="#fff"/>
 </svg>

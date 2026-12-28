@@ -1,6 +1,6 @@
 # Sailaxman Koppula, portfolio
 
-A one-page personal portfolio with a trading-card theme. Plain HTML, CSS and a small script, with no framework and no build step.
+A one-page personal portfolio with a dark, foil trading-card theme. Plain HTML, CSS and a small script, with no framework and no build step.
 
 ## Files
 
@@ -8,11 +8,11 @@ A one-page personal portfolio with a trading-card theme. Plain HTML, CSS and a s
 | --- | --- |
 | `index.html` | All page content |
 | `styles.css` | All styles. Colors and fonts are set at the top |
-| `script.js` | Flips the player card and tilts cards toward the mouse |
+| `script.js` | Card flip and glimmer, mouse tilt, and everything that follows the scroll: highlights tape, project cards, chart and play diagram |
 | `favicon.svg` | Mini trading card icon |
-| `assets/` | Headshot, project images, link-preview image and fonts |
+| `assets/` | Player photo with the background removed (`player.webp`), project images, link-preview image and font |
 
-The fonts are Shrikhand and Archivo, both under the SIL Open Font License.
+The font is Saira, under the SIL Open Font License. Visitors who ask for reduced motion get a still version of the page.
 
 ## Run locally
 
@@ -32,4 +32,5 @@ vercel --prod # production
 
 - Keep every fact and number in line with the current resume.
 - Don't add a phone number, home address or city.
-- The five numbers on the back of the card are in `index.html` under `class="stats"`. Four of them also appear in the career record, so change both places.
+- The numbers on the back of the card are in `index.html` under `class="stats"`. Most also appear in the highlights tape and the experience list, so change every copy.
+- The chart reads `data-month` and `data-total` from each item in the experience list. To add a role, add an item with the new running total. If the total passes 12 or the date passes December 2026, also update the chart scale in `drawChart()`.
