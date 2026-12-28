@@ -8,7 +8,7 @@ A one-page personal portfolio styled like the player screen in a sports video ga
 | --- | --- |
 | `index.html` | All page content |
 | `styles.css` | All styles. Colors and fonts are set at the top |
-| `script.js` | Player builds and rating count-up, highlights tape, project rows, chart and play diagram |
+| `script.js` | Player builds and rating count-up, case study line, project rows, chart and play diagram |
 | `favicon.svg` | Player icon |
 | `assets/` | Player photo with the background removed (`player.webp`), project images, link-preview image and font |
 

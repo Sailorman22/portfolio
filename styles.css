@@ -72,6 +72,8 @@ a:hover { text-decoration-color: currentColor; }
 }
 .js .hero h1 { animation: gold-sweep 1.6s cubic-bezier(.2, .7, .2, 1); }
 @keyframes gold-sweep { from { background-position: 0 0, 130% 0; } }
+/* UT Austin in the school's own burnt orange */
+.ut { color: #bf5700; font-weight: 700; }
 .hero-copy > .scouting { margin-top: 1rem; color: var(--text); font-size: clamp(1.375rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.3; }
 .hero-copy > .scouting + p { margin-top: .75rem; }
 .hero-copy > p { max-width: 40rem; margin-top: 1.25rem; color: #c4c4c4; font-size: 1.125rem; text-wrap: balance; }
@@ -137,12 +139,6 @@ a:hover { text-decoration-color: currentColor; }
 @keyframes glint { 0% { opacity: 1; transform: translateX(-100%); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(100%); } }
 @keyframes slot-in { from { opacity: 0; transform: translateY(22px); } }
 @keyframes fill { from { transform: scaleX(0); } }
-
-/* Scoreboard tape: moves only when the page scrolls */
-.ticker { overflow: hidden; border-block: 1px solid var(--line); }
-.tape { display: flex; width: max-content; padding-block: .85rem; transform: translateX(var(--tape, 0px)); }
-.tape li { padding-inline: 1.75rem; border-right: 1px solid var(--line); white-space: nowrap; color: var(--mute); }
-.tape b { margin-left: .5rem; color: var(--text); font-weight: 600; }
 
 /* Projects */
 .film, .projects, .experience, .learning { padding-block: clamp(4.5rem, 10vw, 7.5rem) 0; }

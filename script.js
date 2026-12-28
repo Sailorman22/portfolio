@@ -155,12 +155,6 @@ plot.addEventListener("pointerleave", () => { scale.tip.hidden = true; });
 
 /* ---------- Everything that follows the scroll ---------- */
 const root = document.documentElement;
-const tape = $(".tape");
-for (const item of [...tape.children, ...tape.children]) {
-  const copy = item.cloneNode(true);
-  copy.setAttribute("aria-hidden", "true");
-  tape.append(copy);
-}
 const filmSteps = $(".film-steps");
 const games = $$(".game");
 const plays = $$(".play");
@@ -179,7 +173,6 @@ function onScroll() {
   if (calm) return;
   if (!hasMouse) light(document.documentElement, 0.5 + Math.sin(scrollY / view * 3) / 2, 0.3);
 
-  tape.style.setProperty("--tape", `${-((scrollY * 0.6) % (tape.scrollWidth / 3))}px`);
 
   // Player screen: rises from the bottom of the first screen, then the ratings arrive
   const stageTop = lineup.offsetTop - scrollY;
