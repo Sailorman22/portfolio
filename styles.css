@@ -70,17 +70,15 @@ a:hover { text-decoration-color: currentColor; }
 
 .lineup { position: relative; display: grid; grid-template: "stage" 580px "tabs" auto / 1fr; isolation: isolate; perspective: 1400px; }
 /* A slanted window. The scene inside is slanted back so the photo stays straight. */
-.slab { grid-area: stage; z-index: -1; pointer-events: none; justify-self: center; position: relative; width: 66%; padding: 3px; overflow: hidden; background: var(--foil); background-size: 260% 100%; background-position: calc(var(--lx) * 100%) 0; transform: skewX(-9deg) rotateY(calc((var(--lx) - .5) * 9deg)) rotateX(calc((.5 - var(--ly)) * 6deg)); transition: transform .25s ease-out; }
+.slab { grid-area: stage; z-index: -1; pointer-events: none; justify-self: center; position: relative; width: 66%; padding: 3px; overflow: hidden; background: var(--foil); transform: skewX(-9deg) rotateY(calc((var(--lx) - .5) * 9deg)) rotateX(calc((.5 - var(--ly)) * 6deg)); transition: transform .25s ease-out; }
 .slab::before { content: ""; position: absolute; inset: 3px; background: radial-gradient(95% 90% at 50% 35%, rgba(0, 0, 0, .1), rgba(0, 0, 0, .55)), var(--tone); transition: background-color .35s; }
 .scene { position: absolute; inset: 0 -9%; transform: skewX(9deg); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 .scene > * { position: absolute; }
-/* Foil: fine diagonal lines and wide bands that light up under the pointer. Sits behind the player. */
-.rays { inset: 0; mix-blend-mode: hard-light; opacity: .7;
+/* Foil: fine diagonal lines and wide bands behind the player. The layer is drawn once, then only slides, which keeps it smooth. */
+.rays { inset: 0 -45%; opacity: .62; will-change: transform; transform: translateX(calc((.5 - var(--lx)) * 40%));
   background:
     repeating-linear-gradient(115deg, rgba(0, 0, 0, .4) 0 1px, transparent 1px 5px),
-    repeating-linear-gradient(110deg, transparent 0 3%, var(--r1) 7%, transparent 11%, var(--r2) 13%, transparent 15%, var(--r3) 19%, var(--r4) 24%, transparent 30%);
-  background-size: auto, 220% 100%; background-position: 0 0, calc(var(--lx) * 100%) 0;
-  -webkit-mask: radial-gradient(70% 70% at calc(var(--lx) * 100%) calc(var(--ly) * 100%), #000, rgba(0, 0, 0, .4)); mask: radial-gradient(70% 70% at calc(var(--lx) * 100%) calc(var(--ly) * 100%), #000, rgba(0, 0, 0, .4)); }
+    repeating-linear-gradient(110deg, transparent 0 4%, var(--r1) 10%, transparent 17%, var(--r2) 20%, transparent 23%, var(--r3) 31%, var(--r4) 38%, transparent 47%); }
 .player { left: 21%; bottom: 0; width: 71%; height: auto; transform: translateX(calc((.5 - var(--lx)) * 14px)); }
 .sheen { inset: 0; background: linear-gradient(transparent 55%, rgba(0, 0, 0, .78)); }
 .sheen::after { content: ""; position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 36%, rgba(122, 240, 255, .4) 43%, rgba(255, 255, 255, .8) 50%, rgba(255, 143, 199, .4) 57%, transparent 64%); }
@@ -89,7 +87,7 @@ a:hover { text-decoration-color: currentColor; }
 .attrs { grid-row: 1; display: grid; grid-template-columns: 200px 200px; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: space-between; align-content: space-evenly; padding-bottom: 1rem; }
 .attrs li { position: relative; padding: .8rem .9rem .85rem; background: rgba(8, 8, 8, .84); }
 /* Foil edge on each rating */
-.attrs li::before { content: ""; position: absolute; inset: 0; padding: 1.5px; pointer-events: none; background: var(--foil); background-size: 260% 100%; background-position: calc(var(--lx) * 100%) 0; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.attrs li::before { content: ""; position: absolute; inset: 0; padding: 1.5px; pointer-events: none; background: var(--foil); background-size: 260% 100%; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 /* Leader lines from each rating to the player */
 .attrs li::after { content: ""; position: absolute; top: 1.6rem; left: 100%; width: clamp(12px, 3.2vw, 60px); height: 2px; background: linear-gradient(90deg, var(--tone), #fff); }
 .attrs li:nth-child(n+3)::after { left: auto; right: 100%; transform: scaleX(-1); }
