@@ -3,177 +3,234 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sailaxman Koppula · Government student at UT Austin building in tech</title>
-  <meta name="description" content="Sailaxman Koppula is a Government student at UT Austin building in tech: AI products, hackathon projects, and an interest in space, defense, energy and compute infrastructure.">
+  <title>Sailaxman Koppula, Government student and builder at UT Austin</title>
+  <meta name="description" content="Sailaxman Koppula came to college to be a lawyer, then started building. Hackathon winner, startup co-founder and Government student at UT Austin, interested in space and defense tech.">
   <meta name="author" content="Sailaxman Koppula">
-  <meta name="theme-color" content="#0f1720">
+  <meta name="theme-color" content="#8ebce8">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sailaxman Koppula">
-  <meta property="og:description" content="I'm a Government student at UT Austin building in tech.">
+  <meta property="og:description" content="I came to college to be a lawyer. Then I started building.">
   <meta property="og:image" content="https://portfolio-site-mu-ruby.vercel.app/assets/og-image.png">
   <meta property="og:url" content="https://portfolio-site-mu-ruby.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sailaxman Koppula">
-  <meta name="twitter:description" content="I'm a Government student at UT Austin building in tech.">
+  <meta name="twitter:description" content="I came to college to be a lawyer. Then I started building.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="Sailaxman Koppula, back to top">SK</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <div class="hero" id="top">
+    <header class="nav wrap">
+      <a class="brand" href="#top">Sailaxman Koppula</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero-grid wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">I came to college to be a lawyer. Then I started building.</h1>
+        <p>I'm a Government student at UT&nbsp;Austin. Since September 2025 I've co-founded a startup, won an AI hackathon, launched a student founder club, and interned in law and politics.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="mailto:sailaxmankoppula@utexas.edu">Email me</a>
+          <a class="btn" href="https://linkedin.com/in/sailaxmankoppula" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/Sailorman22" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card-stage">
+        <div class="player-card" id="player-card" data-tilt="9">
+          <div class="card-inner">
+            <div class="face front" id="card-front">
+              <div class="photo">
+                <img src="assets/headshot.webp" width="880" height="1100" fetchpriority="high"
+                     alt="Sailaxman Koppula, smiling, in a navy suit and light blue tie">
+                <span class="rookie">Rookie</span>
+              </div>
+              <div class="nameplate">
+                <p class="player-name">Sailaxman Koppula</p>
+                <p>Government, UT Austin, class of 2028</p>
+              </div>
+            </div>
+
+            <div class="face back" id="card-back">
+              <p class="player-name">Sailaxman Koppula</p>
+              <dl class="stats">
+                <div><dt>People on Krowe's waitlist</dt><dd>112</dd></div>
+                <div><dt>Views on my tech content</dt><dd>500K+</dd></div>
+                <div><dt>Voter conversations analyzed</dt><dd>1,000+</dd></div>
+                <div><dt>Copyright cases handled at intake</dt><dd>800+</dd></div>
+                <div><dt>Members in the club I co-founded</dt><dd>102</dd></div>
+              </dl>
+              <p class="off-field"><strong>Off the field:</strong> Ironman training, the Seahawks, basketball and Star Wars.</p>
+            </div>
+          </div>
+        </div>
+        <button class="flip" type="button" aria-controls="player-card" hidden>Flip for stats</button>
+      </div>
+    </section>
+  </div>
 
   <main id="main">
-    <section class="hero container" id="top" aria-labelledby="hero-title">
-      <p class="eyebrow">Sailaxman Koppula</p>
-      <h1 id="hero-title">I'm a Government student at UT&nbsp;Austin building in tech.</h1>
-      <p class="lede">I came to college set on becoming an attorney and now build AI products. I'm interested in space, defense, energy and compute infrastructure, and the policy around them.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:sailaxmankoppula@utexas.edu">Email</a>
-        <a class="btn" href="https://linkedin.com/in/sailaxmankoppula" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn" href="https://github.com/Sailorman22" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </section>
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title">Projects</h2>
 
-    <section class="section container" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" class="section-title"><span>01</span> About</h2>
-      <div class="about-grid">
-        <div class="prose">
-          <p>I'm pursuing a BA in Government at The University of Texas at Austin, graduating May 2028, after transferring from UT San Antonio.</p>
-          <p>I came in set on becoming an attorney. Now I build AI products: I co-founded Krowe, and I build at hackathons.</p>
-          <p>I'm interested in space, defense, energy and compute infrastructure (data centers, neoclouds), and the policy and regulation around them.</p>
-        </div>
-        <aside class="card facts" aria-label="Quick facts">
-          <dl>
-            <div><dt>Education</dt><dd>BA, Government · UT Austin · May 2028</dd></div>
-            <div><dt>Focus</dt><dd>AI products, hackathons</dd></div>
-            <div><dt>Interests</dt><dd>Ironman training, creating tech content, Seattle Seahawks, Basketball, Star Wars</dd></div>
-          </dl>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section container" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title" class="section-title"><span>02</span> Projects &amp; hackathon work</h2>
-
-      <div class="projects">
-        <article class="project card">
-          <img class="project-media media-left" src="assets/grudge-hero.webp" width="1600" height="600" loading="lazy" decoding="async"
-               alt="Grudge project art: a low-poly village of named characters with the tagline “Hollowbrook remembers what you did.”">
-          <div class="project-body">
-            <p class="badge">Winner · Agentic AI Hackathon 2.0 SF · Dec 2026</p>
-            <h3>Grudge</h3>
-            <ul class="tags" aria-label="Tech stack">
-              <li>Python</li><li>FastAPI</li><li>MCP</li><li>Cognee</li>
-            </ul>
-            <p>A drop-in memory layer for game characters: characters share memory via a Cognee knowledge graph and hold grudges across restarts.</p>
-            <p>Co-built. I owned release readiness: break-tested the app, logged 6 issues ranked by severity with suggested fixes, including a core-feature bug fixed before judging, and ran Snyk scans across 174 dependencies.</p>
-            <p class="links"><a href="https://github.com/Jynx-hub/grudge" target="_blank" rel="noopener noreferrer">View repo <span aria-hidden="true">→</span></a></p>
+        <article class="foil" data-tilt="2">
+          <div class="foil-inner">
+            <img src="assets/grudge-hero.webp" width="1600" height="600" loading="lazy" decoding="async"
+                 alt="Grudge title art: a low-poly village of named characters, with the line “Hollowbrook remembers what you did.”">
+            <div class="foil-body">
+              <div>
+                <h3>Grudge</h3>
+                <p class="result">Winner, Agentic AI Hackathon 2.0 SF, December 2026</p>
+                <p>A memory layer for game characters. They share what you did through a knowledge graph, and they hold grudges even after the game restarts.</p>
+              </div>
+              <div>
+                <p>I co-built it and owned release readiness: I break-tested the app, ranked 6 issues by severity with suggested fixes, caught a core-feature bug that was fixed before judging, and scanned 174 dependencies with Snyk.</p>
+                <p class="stack">Python, FastAPI, MCP, Cognee</p>
+                <p class="links"><a href="https://github.com/Jynx-hub/grudge" target="_blank" rel="noopener noreferrer">Grudge code on GitHub</a></p>
+              </div>
+            </div>
           </div>
         </article>
 
-        <article class="project card">
-          <img class="project-media" src="assets/santa-og.webp" width="1200" height="630" loading="lazy" decoding="async"
-               alt="Santa in the Chat card: “Secret Santa, run by text. No app, no signup. Just iMessage.”">
-          <div class="project-body">
-            <p class="badge">Hackathon Finalist · Dec 2026</p>
+        <div class="project-row">
+          <article class="santa">
+            <img src="assets/santa-og.webp" width="1200" height="630" loading="lazy" decoding="async"
+                 alt="Santa in the Chat: “Secret Santa, run by text. No app, no signup. Just iMessage.”">
             <h3>Santa in the Chat</h3>
-            <ul class="tags" aria-label="Tech stack">
-              <li>JavaScript (Node.js)</li><li>Linq iMessage API</li><li>Neon Postgres</li>
-            </ul>
-            <p>An iMessage bot that runs a Secret Santa swap entirely in group chats, with no app or signup, backed by 75 automated tests.</p>
-            <p>I ran rapid user research in the final 40 minutes, interviewing 20+ builders and judges and iterating 23+ times on their feedback to place as a finalist.</p>
+            <p class="result">Hackathon finalist, December 2026</p>
+            <p>An iMessage bot that runs a whole Secret Santa swap in the group chat, backed by 75 automated tests.</p>
+            <p>In the final 40 minutes I interviewed 20+ builders and judges, and we iterated 23+ times on what they told me.</p>
+            <p class="stack">Node.js, Linq iMessage API, Neon Postgres</p>
             <p class="links">
-              <a href="https://santa-in-the-chat.vercel.app" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">→</span></a>
-              <a href="https://github.com/anudeep-bonagiri/santa-in-the-chat" target="_blank" rel="noopener noreferrer">View repo <span aria-hidden="true">→</span></a>
+              <a href="https://santa-in-the-chat.vercel.app" target="_blank" rel="noopener noreferrer">Try it live</a>
+              <a href="https://github.com/anudeep-bonagiri/santa-in-the-chat" target="_blank" rel="noopener noreferrer">Santa code on GitHub</a>
             </p>
-          </div>
-        </article>
+          </article>
+
+          <section class="checklist" aria-labelledby="checklist-title">
+            <h3 id="checklist-title">Also in the set</h3>
+            <ul>
+              <li>
+                <a href="https://competitor-watch-six.vercel.app" target="_blank" rel="noopener noreferrer">Competitor Watch</a>
+                <p>Name up to three competitors and it writes a memo of what changed, with a source for every point. Team hackathon project.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Jynx-hub/Airtight" target="_blank" rel="noopener noreferrer">Airtight</a>
+                <p>Drafts a patent specification from an idea, then checks it for loopholes the way an examiner would. Team hackathon project.</p>
+              </li>
+              <li>
+                <a href="https://github.com/Sailorman22/ascend" target="_blank" rel="noopener noreferrer">Ascend</a>
+                <p>My own dashboard for habits and check-ins, where ratings only rise when logged actions back them up. Next.js, TypeScript and Postgres.</p>
+              </li>
+            </ul>
+          </section>
+        </div>
       </div>
     </section>
 
-    <section class="section container" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title" class="section-title"><span>03</span> Experience</h2>
-
-      <ol class="timeline">
-        <li class="role">
-          <div class="role-head">
-            <h3>Co-Founder &amp; COO, <a href="https://krowe-waitlist-three.vercel.app/" target="_blank" rel="noopener noreferrer">Krowe</a></h3>
-            <p class="dates">May 2026 – Sept 2026</p>
-          </div>
-          <p class="role-desc">AI-native client portal for AI agencies.</p>
-          <ul>
-            <li>Grew Krowe's waitlist to 112 users by building agentic AI-powered outreach workflows.</li>
-            <li>Recruited and managed a 6-person growth team.</li>
-            <li>Pitched Krowe to 8 investors and accelerators, including Z Fellows.</li>
-          </ul>
-        </li>
-        <li class="role">
-          <div class="role-head">
-            <h3>Political Strategy Consulting Intern, Great Society Strategies</h3>
-            <p class="dates">Aug 2026 – Present</p>
-          </div>
-          <ul>
-            <li>Translated sentiment data from 1,000+ voter conversations into targeting recommendations for a 12-person campaign team.</li>
-          </ul>
-        </li>
-        <li class="role">
-          <div class="role-head">
-            <h3>Intellectual Property Legal Intern, Higbee &amp; Associates</h3>
-            <p class="dates">Jan 2026 – May 2026</p>
-          </div>
-          <ul>
-            <li>Managed intake for 800+ active copyright cases.</li>
-          </ul>
-        </li>
-        <li class="role">
-          <div class="role-head">
-            <h3>Investment Researcher, UTSA Investment Society</h3>
-            <p class="dates">Sept 2025 – May 2026</p>
-          </div>
-          <ul>
-            <li>Managed Consumer Staples sector coverage for a $2.5MM student-run fund.</li>
-          </ul>
-        </li>
-        <li class="role">
-          <div class="role-head">
-            <h3>Co-Founder &amp; VP, Rowdy Launch</h3>
-            <p class="dates">Dec 2025 – May 2026</p>
-          </div>
-          <ul>
-            <li>Founded UT San Antonio's first entrepreneurship club, growing membership to 102 active students in one semester.</li>
-          </ul>
-        </li>
-      </ol>
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="record">
+          <h2 id="experience-title">Career record</h2>
+          <p class="record-intro">Everything since September 2025, newest first.</p>
+          <ol>
+            <li>
+              <p class="big-stat"><b>1,000+</b> voter conversations</p>
+              <div>
+                <h3>Political Strategy Consulting Intern</h3>
+                <p class="team">Great Society Strategies</p>
+                <p>Turned sentiment data from those conversations into targeting recommendations for a 12-person campaign team.</p>
+              </div>
+              <p class="dates">Aug 2026 to now</p>
+            </li>
+            <li>
+              <p class="big-stat"><b>112</b> waitlist users</p>
+              <div>
+                <h3>Co-Founder and COO</h3>
+                <p class="team"><a href="https://krowe-waitlist-three.vercel.app/" target="_blank" rel="noopener noreferrer">Krowe</a>, an AI-native client portal for AI agencies</p>
+                <p>Built AI-powered outreach workflows to grow the waitlist, recruited and managed a 6-person growth team, and pitched 8 investors and accelerators, including Z Fellows.</p>
+              </div>
+              <p class="dates">May to Sept 2026</p>
+            </li>
+            <li>
+              <p class="big-stat"><b>800+</b> copyright cases</p>
+              <div>
+                <h3>Intellectual Property Legal Intern</h3>
+                <p class="team">Higbee &amp; Associates</p>
+                <p>Managed intake for active cases and compared images against source material to support infringement decisions.</p>
+              </div>
+              <p class="dates">Jan to May 2026</p>
+            </li>
+            <li>
+              <p class="big-stat"><b>102</b> active members</p>
+              <div>
+                <h3>Co-Founder and VP</h3>
+                <p class="team">Rowdy Launch</p>
+                <p>Founded UT San Antonio's first entrepreneurship club and grew it to 102 students in one semester.</p>
+              </div>
+              <p class="dates">Dec 2025 to May 2026</p>
+            </li>
+            <li>
+              <p class="big-stat"><b>50+</b> potential investors</p>
+              <div>
+                <h3>Founding Team</h3>
+                <p class="team">UTSA Ventures</p>
+                <p>Co-developed the proposal for UT San Antonio's first venture fund and sourced potential limited partners toward a $10MM target.</p>
+              </div>
+              <p class="dates">Nov 2025 to May 2026</p>
+            </li>
+            <li>
+              <p class="big-stat"><b>$2.5MM</b> student-run fund</p>
+              <div>
+                <h3>Investment Researcher</h3>
+                <p class="team">UTSA Investment Society</p>
+                <p>Covered the Consumer Staples sector, pitched stocks monthly and built 3 valuation models.</p>
+              </div>
+              <p class="dates">Sept 2025 to May 2026</p>
+            </li>
+          </ol>
+        </div>
+      </div>
     </section>
 
-    <section class="section container contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="section-title"><span>04</span> Contact</h2>
-      <p class="lede">The best way to reach me is email.</p>
-      <ul class="contact-list">
-        <li><span>Email</span><a href="mailto:sailaxmankoppula@utexas.edu">sailaxmankoppula@utexas.edu</a></li>
-        <li><span>LinkedIn</span><a href="https://linkedin.com/in/sailaxmankoppula" target="_blank" rel="noopener noreferrer">linkedin.com/in/sailaxmankoppula</a></li>
-        <li><span>GitHub</span><a href="https://github.com/Sailorman22" target="_blank" rel="noopener noreferrer">github.com/Sailorman22</a></li>
-      </ul>
+    <section class="learning" id="learning" aria-labelledby="learning-title">
+      <div class="wrap learning-grid">
+        <h2 id="learning-title">In training for space and defense</h2>
+        <div>
+          <p>Space and defense tech is where my interest has been heading, and I may want to build there. So I'm learning Python alongside hardware and engineering fundamentals.</p>
+          <p>I also follow energy, data centers and the policy around all of it, which is where a Government degree comes in handy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Want me on your team?</h2>
+        <p>Hiring, or need a hackathon teammate? Email is the best way to reach me.</p>
+        <p><a class="big-mail" href="mailto:sailaxmankoppula@utexas.edu">sailaxmankoppula@utexas.edu</a></p>
+        <p class="contact-links">
+          <a href="https://linkedin.com/in/sailaxmankoppula" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/Sailorman22" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Sailaxman Koppula</p>
-    </div>
-  </footer>
+  <footer class="wrap-footer"><p class="wrap">© 2026 Sailaxman Koppula</p></footer>
 </body>
 </html>
