@@ -161,6 +161,7 @@ for (const item of [...tape.children, ...tape.children]) {
   copy.setAttribute("aria-hidden", "true");
   tape.append(copy);
 }
+const filmSteps = $(".film-steps");
 const games = $$(".game");
 const plays = $$(".play");
 
@@ -184,6 +185,10 @@ function onScroll() {
   const stageTop = lineup.offsetTop - scrollY;
   lineup.style.setProperty("--rise", clamp((view * 0.85 - stageTop) / (view * 0.5)).toFixed(3));
   if (stageTop < view * 0.52) arrive();
+
+  // Film room: the line fills as each step is read
+  const steps = filmSteps.getBoundingClientRect();
+  filmSteps.style.setProperty("--film", clamp((view * 0.62 - steps.top) / steps.height).toFixed(3));
 
   // Season results: rows slide in from alternating sides
   games.forEach((game, i) => {

@@ -135,8 +135,19 @@ a:hover { text-decoration-color: currentColor; }
 .tape b { margin-left: .5rem; color: var(--text); font-weight: 600; }
 
 /* Projects */
-.projects, .experience, .learning { padding-block: clamp(4.5rem, 10vw, 7.5rem) 0; }
+.film, .projects, .experience, .learning { padding-block: clamp(4.5rem, 10vw, 7.5rem) 0; }
 .projects { overflow-x: clip; }
+/* Film room: one decision, step by step. The line fills in as you read. */
+.film-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+.film-head { position: sticky; top: 14vh; }
+.takeaway { margin-top: 2rem; padding: 1.1rem 1.3rem; border-left: 6px solid var(--accent); background: var(--panel); font-size: 1.5rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.film-steps { position: relative; display: grid; gap: 2.5rem; padding-left: 2.5rem; }
+.film-steps::before, .film-steps::after { content: ""; position: absolute; left: 7px; top: .6rem; bottom: 0; width: 2px; background: var(--line); }
+.film-steps::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--film, 1)); }
+.film-steps li { position: relative; }
+.film-steps li::before { content: ""; position: absolute; z-index: 1; left: -2.5rem; top: .35rem; width: 16px; height: 16px; border: 3px solid var(--accent); border-radius: 50%; background: var(--black); }
+.film-steps h3 { font-size: 1.5rem; }
+.film-steps p { margin-top: .5rem; color: #c4c4c4; font-size: 1.125rem; max-width: 56ch; }
 .games { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
 .game { display: grid; grid-template-columns: 300px 1.15fr 1fr; background: var(--panel); transform: translateX(var(--slide, 0%)); }
 .game-art { position: relative; overflow: hidden; }
@@ -215,6 +226,8 @@ footer { padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--
   .attrs { grid-row: 2; grid-template-columns: 1fr 1fr; grid-auto-flow: row; gap: 10px; padding: 0; }
   .attrs li::after { display: none; }
   .tabs { margin-top: 0; }
+  .film-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .film-head { position: static; }
   .game { grid-template-columns: 1fr; }
   .game-art img { aspect-ratio: 16 / 9; }
   .game-tech { padding-top: 0; border-left: 0; }
