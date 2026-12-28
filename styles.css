@@ -6,7 +6,7 @@
   font-display: swap;
 }
 
-/* Black stadium, UT orange, and one color per player build. */
+/* Black stadium, UT orange, one color per player build, and foil that shifts with the mouse or the scroll. */
 :root {
   --black: #000;
   --panel: #131313;
@@ -14,11 +14,20 @@
   --text: #f6f6f6;
   --mute: #ababab;
   --accent: #ff8a3d;
-  --tone: #3f8cff;
+  --tone: #ffb81c;
+  /* Foil bands behind the player, picked to stay clean over each tone */
+  --r1: #ff4f8b;
+  --r2: #fff0a8;
+  --r3: #ff6a2b;
+  --r4: #c56bff;
+  /* 0 to 1: where the light hits the foil. Set in script.js. */
+  --lx: .3;
+  --ly: .3;
+  --foil: linear-gradient(110deg, #7af0ff, #8fa2ff 14%, #d59bff 28%, #ff9fd0 42%, #ffe08f 56%, #a8ffd0 70%, #7af0ff 84%, #8fa2ff);
 }
-[data-build="founder"] { --tone: #ffb81c; }
-[data-build="strategist"] { --tone: #1cc8b0; }
-[data-build="prospect"] { --tone: #b48cff; }
+[data-build="builder"] { --tone: #2f7bff; --r1: #21e0ff; --r2: #d9e6ff; --r3: #8a5bff; --r4: #ff5fc8; }
+[data-build="strategist"] { --tone: #0fb8a2; --r1: #36ff9f; --r2: #dcfff4; --r3: #2aa8ff; --r4: #9a7bff; }
+[data-build="prospect"] { --tone: #8f5bff; --r1: #ff62c0; --r2: #efe2ff; --r3: #35b6ff; --r4: #ff8f6b; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: dark; }
@@ -47,33 +56,51 @@ a:hover { text-decoration-color: currentColor; }
 /* Player screen */
 .hero { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 1.5rem; align-items: center; padding-bottom: 2.5rem; }
 .hero, .nav.wrap { width: min(100% - 2.5rem, 1300px); margin-inline: auto; }
-.hero h1 { font-size: clamp(3.1rem, 4.5vw, 4rem); line-height: .96; }
+.hero h1 { font-size: clamp(4rem, 5.7vw, 5rem); line-height: .9; }
+.hero h1 span { white-space: nowrap; }
+/* Foil lettering */
+.hero h1, .ovr b, .place { background: var(--foil); background-size: 260% 100%; background-position: calc(var(--lx) * 100%) 0; -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .12em; }
+.hero-copy > .scouting { margin-top: 1rem; color: var(--text); font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+.hero-copy > .scouting + p { margin-top: .75rem; }
 .hero-copy > p { margin-top: 1.25rem; color: #c4c4c4; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
 .btn { padding: .65rem 1.2rem; border: 1px solid #666; background: none; color: var(--text); font: 600 1rem/1.25 "Saira", sans-serif; text-decoration: none; transform: skewX(-9deg); transition: background-color .15s, color .15s; }
 .btn:hover { background: var(--text); color: var(--black); }
 .btn-main { background: var(--accent); border-color: var(--accent); color: var(--black); }
 
-.lineup { position: relative; display: grid; grid-template: "stage" 580px "tabs" auto "scout" auto / 1fr; isolation: isolate; }
-.backdrop { grid-area: stage; pointer-events: none; position: relative; z-index: -1; margin-inline: 15%; }
-.slab { position: absolute; inset: 3% 6% 0; transform: skewX(-9deg); background: repeating-linear-gradient(90deg, transparent 0 58px, rgba(255, 255, 255, .16) 58px 60px), linear-gradient(transparent 35%, rgba(0, 0, 0, .72)), var(--tone); transition: background-color .35s; }
-.number { position: absolute; inset: -1% 0 auto; text-align: center; font-size: 25rem; font-weight: 800; font-stretch: 62%; line-height: 1; color: rgba(255, 255, 255, .2); }
-.player { grid-area: stage; justify-self: center; align-self: end; width: auto; height: 560px; }
+.lineup { position: relative; display: grid; grid-template: "stage" 580px "tabs" auto / 1fr; isolation: isolate; perspective: 1400px; }
+/* A slanted window. The scene inside is slanted back so the photo stays straight. */
+.slab { grid-area: stage; z-index: -1; pointer-events: none; justify-self: center; position: relative; width: 66%; padding: 3px; overflow: hidden; background: var(--foil); background-size: 260% 100%; background-position: calc(var(--lx) * 100%) 0; transform: skewX(-9deg) rotateY(calc((var(--lx) - .5) * 9deg)) rotateX(calc((.5 - var(--ly)) * 6deg)); transition: transform .25s ease-out; }
+.slab::before { content: ""; position: absolute; inset: 3px; background: radial-gradient(95% 90% at 50% 35%, rgba(0, 0, 0, .1), rgba(0, 0, 0, .55)), var(--tone); transition: background-color .35s; }
+.scene { position: absolute; inset: 0 -9%; transform: skewX(9deg); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.scene > * { position: absolute; }
+/* Foil: fine diagonal lines and wide bands that light up under the pointer. Sits behind the player. */
+.rays { inset: 0; mix-blend-mode: hard-light; opacity: .7;
+  background:
+    repeating-linear-gradient(115deg, rgba(0, 0, 0, .4) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(110deg, transparent 0 3%, var(--r1) 7%, transparent 11%, var(--r2) 13%, transparent 15%, var(--r3) 19%, var(--r4) 24%, transparent 30%);
+  background-size: auto, 220% 100%; background-position: 0 0, calc(var(--lx) * 100%) 0;
+  -webkit-mask: radial-gradient(70% 70% at calc(var(--lx) * 100%) calc(var(--ly) * 100%), #000, rgba(0, 0, 0, .4)); mask: radial-gradient(70% 70% at calc(var(--lx) * 100%) calc(var(--ly) * 100%), #000, rgba(0, 0, 0, .4)); }
+.player { left: 21%; bottom: 0; width: 71%; height: auto; transform: translateX(calc((.5 - var(--lx)) * 14px)); }
+.sheen { inset: 0; background: linear-gradient(transparent 55%, rgba(0, 0, 0, .78)); }
+.sheen::after { content: ""; position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 36%, rgba(122, 240, 255, .4) 43%, rgba(255, 255, 255, .8) 50%, rgba(255, 143, 199, .4) 57%, transparent 64%); }
 .builds { grid-area: stage; position: relative; }
 .build:not([hidden]) { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; }
 .attrs { grid-row: 1; display: grid; grid-template-columns: 200px 200px; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: space-between; align-content: space-evenly; padding-bottom: 1rem; }
-.attrs li { position: relative; padding: .8rem .9rem .85rem; background: rgba(10, 10, 10, .86); border-top: 3px solid var(--tone); transition: border-color .35s; }
+.attrs li { position: relative; padding: .8rem .9rem .85rem; background: rgba(8, 8, 8, .84); }
+/* Foil edge on each rating */
+.attrs li::before { content: ""; position: absolute; inset: 0; padding: 1.5px; pointer-events: none; background: var(--foil); background-size: 260% 100%; background-position: calc(var(--lx) * 100%) 0; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 /* Leader lines from each rating to the player */
 .attrs li::after { content: ""; position: absolute; top: 1.6rem; left: 100%; width: clamp(12px, 3.2vw, 60px); height: 2px; background: linear-gradient(90deg, var(--tone), #fff); }
 .attrs li:nth-child(n+3)::after { left: auto; right: 100%; transform: scaleX(-1); }
 .attr { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.125rem; font-weight: 600; line-height: 1; }
 .attr b { font-size: 2.25rem; font-weight: 800; font-stretch: 75%; font-variant-numeric: tabular-nums; }
 .bar { height: 6px; margin-top: .45rem; background: #333; transform: skewX(-20deg); }
-.bar i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--tone); transform-origin: left; }
+.bar i { display: block; height: 100%; width: calc(var(--v) * 1%); background: linear-gradient(90deg, var(--tone) 55%, #fff); transform-origin: left; }
 .proof { margin-top: .55rem; font-size: .9375rem; line-height: 1.35; color: #d2d2d2; }
 .overall { grid-row: 2; justify-self: center; display: flex; align-items: center; gap: 1.1rem; padding: .7rem 1.6rem .7rem 1.2rem; background: #0a0a0a; border-left: 6px solid var(--tone); }
 .ovr { text-align: center; line-height: 1; }
-.ovr b { display: block; font-size: 3.5rem; font-weight: 800; font-stretch: 72%; line-height: .9; font-variant-numeric: tabular-nums; color: var(--tone); }
+.ovr b { display: block; font-size: 3.5rem; font-weight: 800; font-stretch: 72%; line-height: .9; font-variant-numeric: tabular-nums; }
 .ovr span { font-size: .875rem; color: var(--mute); }
 .overall h2 { font-size: 1.9rem; }
 .overall h2 + p { margin-top: .2rem; color: #d2d2d2; line-height: 1.3; }
@@ -82,17 +109,18 @@ a:hover { text-decoration-color: currentColor; }
 .tabs button b { font-size: 1.35rem; font-weight: 800; font-stretch: 75%; }
 .tabs button:hover { color: var(--text); background: #222; }
 .tabs button[aria-selected="true"] { border-color: var(--tone); background: #262626; color: var(--text); }
-.scout { grid-area: scout; margin-top: .8rem; text-align: center; color: var(--mute); font-size: .9375rem; }
 
 /* Entrance, and again on every build change */
 .is-entering .slab { animation: wipe .55s cubic-bezier(.2, .8, .2, 1) both; }
+.is-entering .sheen::after { animation: glint 1s .25s ease-out; }
 .is-entering .player { animation: step-in .6s .05s cubic-bezier(.2, .8, .2, 1) both; }
 .is-entering .attrs li { animation: slot-in .45s calc(.18s + var(--i, 0) * .07s) cubic-bezier(.2, .8, .2, 1) both; }
 .is-entering .bar i { animation: fill .8s calc(.3s + var(--i, 0) * .07s) cubic-bezier(.2, .8, .2, 1) both; }
 .is-entering .overall { animation: slot-in .45s .1s both; }
 .attrs li:nth-child(2) { --i: 1; } .attrs li:nth-child(3) { --i: 2; } .attrs li:nth-child(4) { --i: 3; }
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes step-in { from { opacity: 0; transform: translateX(-50px) scale(1.04); } }
+@keyframes step-in { from { opacity: 0; translate: -50px 0; } }
+@keyframes glint { 0% { opacity: 1; transform: translateX(-100%); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(100%); } }
 @keyframes slot-in { from { opacity: 0; transform: translateY(22px); } }
 @keyframes fill { from { transform: scaleX(0); } }
 
@@ -112,7 +140,6 @@ a:hover { text-decoration-color: currentColor; }
 .game-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(0, 0, 0, .85)); }
 .place { position: absolute; left: 1.1rem; bottom: .7rem; z-index: 1; font-size: 4.75rem; line-height: .9; }
 .finalist .place { font-size: 3.5rem; }
-.first .place { color: #ffd25e; }
 .game-main, .game-tech { display: flex; flex-direction: column; gap: .7rem; padding: 1.5rem 1.6rem; }
 .game-tech h4 { margin-bottom: 0; }
 .game-tech { border-left: 1px solid var(--line); }
@@ -177,10 +204,9 @@ footer { padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--
   .run { gap: 2.5rem; }
 }
 @media (max-width: 860px) {
-  .lineup { grid-template: "stage" 400px "tabs" auto "builds" auto "scout" auto / 1fr; }
-  .backdrop { margin-inline: 4%; }
-  .number { font-size: 17rem; }
-  .player { height: 390px; }
+  .lineup { grid-template: "stage" 370px "tabs" auto "builds" auto / 1fr; }
+  .slab { width: min(82%, 360px); }
+  .player { left: 2%; width: 92%; }
   .builds { grid-area: builds; margin-top: 14px; }
   .build:not([hidden]) { position: static; grid-template-rows: auto auto; gap: 14px; }
   .overall { grid-row: 1; justify-self: stretch; }

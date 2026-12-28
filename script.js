@@ -58,6 +58,16 @@ tabs.forEach((tab, i) => {
 });
 enter($(".build:not([hidden])"));
 
+/* ---------- Foil light: follows the mouse, or the scroll on touch screens ---------- */
+const hasMouse = matchMedia("(hover: hover)").matches;
+function light(x, y) {
+  document.documentElement.style.setProperty("--lx", x.toFixed(3));
+  document.documentElement.style.setProperty("--ly", y.toFixed(3));
+}
+if (!calm && hasMouse) {
+  addEventListener("pointermove", (event) => light(event.clientX / innerWidth, event.clientY / innerHeight), { passive: true });
+}
+
 /* ---------- Chart: running total of roles and projects ---------- */
 const chart = $(".chart");
 const plot = $(".plot");
@@ -153,6 +163,7 @@ function onScroll() {
   });
   setChart(calm ? points.length : progress);
   if (calm) return;
+  if (!hasMouse) light((scrollY / view * 1.4 + 0.3) % 1, 0.3);
 
   tape.style.setProperty("--tape", `${-((scrollY * 0.6) % (tape.scrollWidth / 3))}px`);
 

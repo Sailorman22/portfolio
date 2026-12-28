@@ -33,5 +33,6 @@ vercel --prod # production
 - Keep every fact and number in line with the current resume.
 - Don't add a phone number, home address or city.
 - The four player builds are in `index.html` under `class="builds"`. To change a rating, edit both the number and its `--v` value, then set the overall to the average of the four ratings, in the build and in its tab.
+- The headline is a player archetype. Foil colors for each build are the `--r1` to `--r4` values at the top of `styles.css`.
 - Ratings are self-assessed. The fact under each one must be true.
 - The chart reads `data-month` and `data-total` from each item in the experience list. To add a role, add an item with the new running total. If the total passes 12 or the date passes December 2026, also update the chart scale in `drawChart()`.
