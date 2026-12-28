@@ -10,7 +10,7 @@ A one-page personal portfolio with a dark, foil trading-card theme. Plain HTML, 
 | `styles.css` | All styles. Colors and fonts are set at the top |
 | `script.js` | Card flip and glimmer, mouse tilt, and everything that follows the scroll: highlights tape, project cards, chart and play diagram |
 | `favicon.svg` | Mini trading card icon |
-| `assets/` | Player photo with the background removed (`player.webp`), project images, link-preview image and font |
+| `assets/` | Card photo (`scene.webp`) and the same photo with the background removed (`player.webp`), so the foil can sit between them, project images, link-preview image and font |
 
 The font is Saira, under the SIL Open Font License. Visitors who ask for reduced motion get a still version of the page.
 

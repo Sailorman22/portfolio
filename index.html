@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sailaxman Koppula, Government student and builder at UT Austin</title>
-  <meta name="description" content="Sailaxman Koppula came to college to be a lawyer, then started building. Hackathon winner, startup co-founder and Government student at UT Austin, interested in space and defense tech.">
+  <meta name="description" content="Sailaxman Koppula went from pre-law to hackathon winner in 16 months. Startup co-founder and Government student at UT Austin, interested in space and defense tech.">
   <meta name="author" content="Sailaxman Koppula">
   <meta name="theme-color" content="#000000">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sailaxman Koppula">
-  <meta property="og:description" content="I came to college to be a lawyer. Then I started building.">
+  <meta property="og:description" content="From pre-law to hackathon winner in 16 months.">
   <meta property="og:image" content="https://portfolio-site-mu-ruby.vercel.app/assets/og-image.png">
   <meta property="og:url" content="https://portfolio-site-mu-ruby.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sailaxman Koppula">
-  <meta name="twitter:description" content="I came to college to be a lawyer. Then I started building.">
+  <meta name="twitter:description" content="From pre-law to hackathon winner in 16 months.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,8 +40,8 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">I came to college to be a lawyer. Then I started building.</h1>
-        <p>I'm a Government student at UT&nbsp;Austin. Since September 2025 I've co-founded a startup, placed at three hackathons, launched a student founder club, and interned in law and politics.</p>
+        <h1 id="hero-title">From pre-law to hackathon winner in 16 months.</h1>
+        <p>I'm Sailaxman, a Government student at UT&nbsp;Austin. Along the way I've co-founded a startup, placed at three hackathons, launched a student founder club, and interned in law and politics.</p>
         <div class="actions">
           <a class="btn btn-main" href="mailto:sailaxmankoppula@utexas.edu">Email me</a>
           <a class="btn" href="https://linkedin.com/in/sailaxmankoppula" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -53,6 +53,21 @@
         <div class="player-card" id="player-card" data-tilt="11">
           <div class="card-inner">
             <div class="face front" id="card-front">
+              <div class="panel">
+                <!-- The photo, then the foil, then the person cut from the same photo, so the foil sits behind them -->
+                <img class="scene" src="assets/scene.webp" width="1000" height="1400" fetchpriority="high" alt="Sailaxman Koppula in a burnt orange Longhorn pullover in front of the Golden Gate Bridge at sunset">
+                <span class="holo" aria-hidden="true"></span>
+                <img class="scene" src="assets/player.webp" width="1000" height="1400" alt="">
+                <p class="serial"><span>UT Austin</span><span>1 of 1</span></p>
+                <div class="nameplate">
+                  <p class="player-name">Sailaxman Koppula</p>
+                  <p>Government, class of 2028</p>
+                </div>
+              </div>
+              <span class="glint" aria-hidden="true"></span>
+            </div>
+
+            <div class="face back" id="card-back">
               <div class="panel">
                 <!-- A basketball half court drawn like a circuit board -->
                 <svg class="court" viewBox="0 0 350 490" aria-hidden="true">
@@ -68,19 +83,6 @@
                   </g>
                   <g fill="url(#foil-line)"><circle cx="115" cy="60" r="4"/><circle cx="235" cy="60" r="4"/><circle cx="115" cy="110" r="4"/><circle cx="235" cy="110" r="4"/><circle cx="15" cy="334" r="4"/><circle cx="335" cy="334" r="4"/></g>
                 </svg>
-                <span class="holo" aria-hidden="true"></span>
-                <img class="player" src="assets/player.webp" width="880" height="1100" fetchpriority="high" alt="Sailaxman Koppula, smiling">
-                <p class="serial"><span>UT Austin</span><span>1 of 1</span></p>
-                <div class="nameplate">
-                  <p class="player-name">Sailaxman Koppula</p>
-                  <p>Government, class of 2028</p>
-                </div>
-              </div>
-              <span class="glint" aria-hidden="true"></span>
-            </div>
-
-            <div class="face back" id="card-back">
-              <div class="panel">
                 <p class="player-name">Sailaxman Koppula</p>
                 <dl class="stats">
                   <div><dt>Hackathons placed in</dt><dd>3</dd></div>
@@ -125,7 +127,10 @@
                 <p class="place">1st place</p>
                 <h3>Grudge</h3>
                 <p class="event">Agentic AI Hackathon 2.0 SF</p>
-                <p>A memory layer for game characters. They share what you did through a knowledge graph and hold grudges even after a restart.</p>
+                <p>A memory layer for game characters. Insult the baker, restart the game, and her cousin the blacksmith still charges you double.</p>
+                <h4>How it works</h4>
+                <ol class="flow"><li>What you do is saved as an event in a Cognee knowledge graph</li><li>Gossip spreads along the ties between characters</li><li>Each character recalls only what they saw or were told</li><li>That memory sets their prices and replies</li></ol>
+                <h4>My part</h4>
                 <p>I owned release readiness: I break-tested the app, ranked 6 issues by severity, caught a core bug that was fixed before judging, and scanned 174 dependencies.</p>
                 <p class="stack">Python, FastAPI, MCP, Cognee</p>
                 <p class="links"><a href="https://github.com/Jynx-hub/grudge" target="_blank" rel="noopener noreferrer">Grudge code</a></p>
@@ -141,8 +146,11 @@
                 <p class="place">2nd place</p>
                 <h3>RevokeGraph</h3>
                 <p class="event">Durable Agents Hack Day, San Francisco</p>
-                <p>When someone gets phished, it finds every shared key they could read, replaces each one, and finishes the job even if the agent is killed halfway.</p>
-                <p>We interrupted seven recorded runs. All seven finished, with no change applied twice.</p>
+                <p>When someone gets phished, this agent replaces every shared key they could read, and finishes the job even if it crashes halfway.</p>
+                <h4>How it works</h4>
+                <ol class="flow"><li>A permission graph query finds every exposed key</li><li>A model suggests the order, and a person approves</li><li>A durable workflow moves services to new keys one at a time</li><li>Idempotency keys stop a restarted step from applying twice</li></ol>
+                <h4>My part</h4>
+                <p>I researched the problem, came up with the idea and ran the demo.</p>
                 <p class="stack">Python, CrewAI, Neo4j, Diagrid</p>
                 <p class="links"><a href="https://revokegraph.vercel.app" target="_blank" rel="noopener noreferrer">RevokeGraph demo</a> <a href="https://github.com/anudeep-bonagiri/revokegraph" target="_blank" rel="noopener noreferrer">RevokeGraph code</a></p>
               </div>
@@ -157,7 +165,10 @@
                 <p class="place">Finalist</p>
                 <h3>Santa in the Chat</h3>
                 <p class="event">Merry Shipmas 2026, Linq challenge</p>
-                <p>An iMessage bot that runs a whole Secret Santa swap in the group chat, backed by 75 automated tests.</p>
+                <p>An iMessage bot that runs a whole Secret Santa swap by text, backed by 75 automated tests.</p>
+                <h4>How it works</h4>
+                <ol class="flow"><li>A webhook checks the signature on every incoming text</li><li>Fixed rules read plain English and typos, with no AI model</li><li>Versioned Postgres rows keep two people joining at once safe</li><li>The draw shuffles names, then falls back to a matching search</li></ol>
+                <h4>My part</h4>
                 <p>In the final 40 minutes I interviewed 20+ builders and judges, and we iterated 23+ times on what they told me.</p>
                 <p class="stack">Node.js, Linq iMessage API, Postgres</p>
                 <p class="links"><a href="https://santa-in-the-chat.vercel.app" target="_blank" rel="noopener noreferrer">Santa live site</a> <a href="https://github.com/anudeep-bonagiri/santa-in-the-chat" target="_blank" rel="noopener noreferrer">Santa code</a></p>
@@ -169,9 +180,9 @@
 
         <h3 class="market-title">More builds</h3>
         <ul class="market">
-            <li><a href="https://competitor-watch-six.vercel.app" target="_blank" rel="noopener noreferrer"><b>Competitor Watch</b><span>Name up to three competitors and get a memo of what changed, with a source for every point.</span><span class="stack">Team hackathon project</span></a></li>
-            <li><a href="https://github.com/Jynx-hub/Airtight" target="_blank" rel="noopener noreferrer"><b>Airtight</b><span>Drafts a patent specification from an idea, then checks it for loopholes the way an examiner would.</span><span class="stack">Team hackathon project</span></a></li>
-            <li><a href="https://github.com/Sailorman22/ascend" target="_blank" rel="noopener noreferrer"><b>Ascend</b><span>My own habit dashboard, where ratings only rise when logged actions back them up.</span><span class="stack">Next.js, TypeScript, Postgres</span></a></li>
+            <li><a href="https://competitor-watch-six.vercel.app" target="_blank" rel="noopener noreferrer"><b>Competitor Watch</b><span>Makes up to 15 live API calls on your competitors, then a model writes a memo with a source link on every point. Team project.</span><span class="stack">Next.js, TypeScript, Glasser API, OpenAI</span></a></li>
+            <li><a href="https://github.com/Jynx-hub/Airtight" target="_blank" rel="noopener noreferrer"><b>Airtight</b><span>Drafts software patents in a loop of retrieve, draft, critique and revise, checking each against a library of past failures. Team project.</span><span class="stack">Python, FastAPI, vLLM, Nemotron</span></a></li>
+            <li><a href="https://github.com/Sailorman22/ascend" target="_blank" rel="noopener noreferrer"><b>Ascend</b><span>My own habit dashboard. A rating can only rise after 3 logged actions in 7 days, so the numbers stay honest.</span><span class="stack">Next.js, TypeScript, Drizzle, Postgres</span></a></li>
         </ul>
       </div>
     </section>
