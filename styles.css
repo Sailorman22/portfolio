@@ -101,6 +101,7 @@ a:hover { text-decoration-color: currentColor; }
 .bar { height: 6px; margin-top: .45rem; background: #333; transform: skewX(-20deg); }
 .bar i { display: block; height: 100%; width: calc(var(--v) * 1%); background: linear-gradient(90deg, var(--tone) 55%, #fff); transform-origin: left; }
 .proof { margin-top: .55rem; font-size: .9375rem; line-height: 1.35; color: #d2d2d2; }
+.proof b { color: #fff; font-size: 1.1em; font-weight: 700; }
 .overall { grid-row: 2; justify-self: center; display: flex; align-items: center; gap: 1.1rem; padding: .7rem 1.6rem .7rem 1.2rem; background: #0a0a0a; border-left: 6px solid var(--tone); }
 .ovr { text-align: center; line-height: 1; }
 .ovr b { display: block; font-size: 3.5rem; font-weight: 800; font-stretch: 72%; line-height: .9; font-variant-numeric: tabular-nums; }
