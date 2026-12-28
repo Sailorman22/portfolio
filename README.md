@@ -10,7 +10,7 @@ A one-page personal portfolio styled like the player screen in a sports video ga
 | `styles.css` | All styles. Colors and fonts are set at the top |
 | `script.js` | Player builds and rating count-up, highlights tape, project rows, chart and play diagram |
 | `favicon.svg` | Player icon |
-| `assets/` | Player photo with the background removed (`player.webp`), project images, link-preview image and font |
+| `assets/` | The Golden Gate photo as a gray background (`bridge.webp`) and the person cut from it in color (`player.webp`), project images, link-preview image and font |
 
 The font is Saira, under the SIL Open Font License. Visitors who ask for reduced motion get a still version of the page.
 

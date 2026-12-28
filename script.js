@@ -60,12 +60,17 @@ enter($(".build:not([hidden])"));
 
 /* ---------- Foil light: follows the mouse, or the scroll on touch screens ---------- */
 const hasMouse = matchMedia("(hover: hover)").matches;
-function light(x, y) {
-  document.documentElement.style.setProperty("--lx", x.toFixed(3));
-  document.documentElement.style.setProperty("--ly", y.toFixed(3));
+function light(el, x, y) {
+  el.style.setProperty("--lx", x.toFixed(3));
+  el.style.setProperty("--ly", y.toFixed(3));
 }
 if (!calm && hasMouse) {
-  addEventListener("pointermove", (event) => light(event.clientX / innerWidth, event.clientY / innerHeight), { passive: true });
+  const hero = $(".hero");
+  let pointer = null;
+  hero.addEventListener("pointermove", (event) => {
+    if (!pointer) requestAnimationFrame(() => { light(hero, ...pointer); pointer = null; });
+    pointer = [event.clientX / innerWidth, event.clientY / innerHeight];
+  }, { passive: true });
 }
 
 /* ---------- Chart: running total of roles and projects ---------- */
@@ -163,7 +168,7 @@ function onScroll() {
   });
   setChart(calm ? points.length : progress);
   if (calm) return;
-  if (!hasMouse) light((scrollY / view * 1.4 + 0.3) % 1, 0.3);
+  if (!hasMouse) light(document.documentElement, 0.5 + Math.sin(scrollY / view * 3) / 2, 0.3);
 
   tape.style.setProperty("--tape", `${-((scrollY * 0.6) % (tape.scrollWidth / 3))}px`);
 
