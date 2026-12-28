@@ -23,12 +23,19 @@ function countUp(build) {
   counting = requestAnimationFrame(tick);
 }
 
-function enter(build) {
+function enter(build, switching) {
+  lineup.classList.remove("is-waiting");
   if (calm) return;
-  lineup.classList.remove("is-entering");
+  lineup.classList.remove("is-entering", "is-switching");
   void lineup.offsetWidth; // restart the animations
   lineup.classList.add("is-entering");
+  lineup.classList.toggle("is-switching", switching);
   countUp(build);
+}
+
+// First arrival, by scrolling or by tabbing into the builds
+function arrive() {
+  if (lineup.classList.contains("is-waiting")) enter($(".build:not([hidden])"), false);
 }
 
 function pick(tab) {
@@ -42,7 +49,7 @@ function pick(tab) {
     build.hidden = !on;
   }
   lineup.dataset.build = tab.dataset.build;
-  enter(document.getElementById(tab.getAttribute("aria-controls")));
+  enter(document.getElementById(tab.getAttribute("aria-controls")), true);
 }
 
 tabs.forEach((tab, i) => {
@@ -56,7 +63,8 @@ tabs.forEach((tab, i) => {
     pick(next);
   });
 });
-enter($(".build:not([hidden])"));
+if (!calm) lineup.classList.add("is-waiting");
+lineup.addEventListener("focusin", arrive);
 
 /* ---------- Foil light: follows the mouse, or the scroll on touch screens ---------- */
 const hasMouse = matchMedia("(hover: hover)").matches;
@@ -171,6 +179,11 @@ function onScroll() {
   if (!hasMouse) light(document.documentElement, 0.5 + Math.sin(scrollY / view * 3) / 2, 0.3);
 
   tape.style.setProperty("--tape", `${-((scrollY * 0.6) % (tape.scrollWidth / 3))}px`);
+
+  // Player screen: rises from the bottom of the first screen, then the ratings arrive
+  const stageTop = lineup.offsetTop - scrollY;
+  lineup.style.setProperty("--rise", clamp((view * 0.85 - stageTop) / (view * 0.5)).toFixed(3));
+  if (stageTop < view * 0.52) arrive();
 
   // Season results: rows slide in from alternating sides
   games.forEach((game, i) => {
