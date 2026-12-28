@@ -141,6 +141,7 @@ a:hover { text-decoration-color: currentColor; }
 .film-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
 .film-head { position: sticky; top: 14vh; }
 .takeaway { margin-top: 2rem; padding: 1.1rem 1.3rem; border-left: 6px solid var(--accent); background: var(--panel); font-size: 1.5rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.film-art { width: 100%; height: auto; margin-top: 1.25rem; }
 .film-steps { position: relative; display: grid; gap: 2.5rem; padding-left: 2.5rem; }
 .film-steps::before, .film-steps::after { content: ""; position: absolute; left: 7px; top: .6rem; bottom: 0; width: 2px; background: var(--line); }
 .film-steps::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--film, 1)); }
