@@ -4,67 +4,59 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const clamp = (n, low = 0, high = 1) => Math.min(high, Math.max(low, n));
 
-/* ---------- Glimmer ---------- */
-function glint(el) {
+/* ---------- Player builds ---------- */
+const lineup = $(".lineup");
+const tabs = $$('[role="tab"]');
+let counting = 0;
+
+// Count ratings up from zero. The real numbers live in the HTML.
+function countUp(build) {
+  cancelAnimationFrame(counting);
+  const ratings = [...build.querySelectorAll("[data-count]")];
+  for (const el of ratings) el.dataset.count ||= el.textContent;
+  const start = performance.now();
+  const tick = (now) => {
+    const t = clamp((now - start) / 800);
+    for (const el of ratings) el.textContent = Math.round(el.dataset.count * (1 - (1 - t) ** 3));
+    if (t < 1) counting = requestAnimationFrame(tick);
+  };
+  counting = requestAnimationFrame(tick);
+}
+
+function enter(build) {
   if (calm) return;
-  el.classList.remove("is-glinting");
-  void el.offsetWidth; // restart the animation
-  el.classList.add("is-glinting");
+  lineup.classList.remove("is-entering");
+  void lineup.offsetWidth; // restart the animations
+  lineup.classList.add("is-entering");
+  countUp(build);
 }
 
-function sparkle(el) {
-  if (calm) return;
-  const tones = ["#7af0ff", "#c084ff", "#ff8fc7", "#ffd98a", "#ffffff"];
-  for (let i = 0; i < 16; i++) {
-    const spark = document.createElement("span");
-    const angle = Math.random() * Math.PI * 2;
-    spark.className = "spark";
-    spark.style.cssText = `left:${50 + Math.cos(angle) * 50}%;top:${50 + Math.sin(angle) * 50}%;` +
-      `--size:${10 + Math.random() * 18}px;--tone:${tones[i % tones.length]};--wait:${0.2 + Math.random() * 0.4}s;` +
-      `--dx:${Math.cos(angle) * 45}px;--dy:${Math.sin(angle) * 45}px`;
-    spark.addEventListener("animationend", () => spark.remove());
-    el.append(spark);
+function pick(tab) {
+  for (const other of tabs) {
+    const on = other === tab;
+    other.setAttribute("aria-selected", String(on));
+    other.tabIndex = on ? 0 : -1;
+    const build = document.getElementById(other.getAttribute("aria-controls"));
+    // Put the true numbers back in case a count was cut short
+    for (const el of build.querySelectorAll("[data-count]")) if (el.dataset.count) el.textContent = el.dataset.count;
+    build.hidden = !on;
   }
+  lineup.dataset.build = tab.dataset.build;
+  enter(document.getElementById(tab.getAttribute("aria-controls")));
 }
 
-/* ---------- Player card ---------- */
-const card = $("#player-card");
-const flipButton = $(".flip");
-
-function showSide(flipped) {
-  card.classList.toggle("is-flipped", flipped);
-  $("#card-front").setAttribute("aria-hidden", String(flipped));
-  $("#card-back").setAttribute("aria-hidden", String(!flipped));
-  flipButton.textContent = flipped ? "Flip to photo" : "Flip for stats";
-}
-function flip() {
-  showSide(!card.classList.contains("is-flipped"));
-  glint(card);
-  sparkle(card);
-}
-flipButton.hidden = false;
-showSide(false);
-flipButton.addEventListener("click", flip);
-card.addEventListener("click", flip);
-card.addEventListener("animationend", (event) => { if (event.animationName === "reveal") glint(card); });
-
-/* Tilt cards toward the mouse and slide their foil */
-if (!calm && matchMedia("(hover: hover)").matches) {
-  for (const el of $$("[data-tilt]")) {
-    const max = Number(el.dataset.tilt);
-    el.addEventListener("pointermove", (event) => {
-      const box = el.getBoundingClientRect();
-      const x = clamp((event.clientX - box.left) / box.width);
-      const y = clamp((event.clientY - box.top) / box.height);
-      el.style.setProperty("--ry", `${(x - 0.5) * 2 * max}deg`);
-      el.style.setProperty("--rx", `${(0.5 - y) * 2 * max}deg`);
-      el.style.setProperty("--mx", `${x * 100}%`);
-    });
-    el.addEventListener("pointerleave", () => {
-      for (const name of ["--rx", "--ry", "--mx"]) el.style.removeProperty(name);
-    });
-  }
-}
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => pick(tab));
+  tab.addEventListener("keydown", (event) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    next.focus();
+    pick(next);
+  });
+});
+enter($(".build:not([hidden])"));
 
 /* ---------- Chart: running total of roles and projects ---------- */
 const chart = $(".chart");
@@ -95,7 +87,7 @@ function drawChart() {
   const ticks = [[0, "Sept 2025"], [4, "Jan 2026"], [8, "May"], [12, "Sept"]];
   plot.innerHTML = `<svg role="img" aria-label="Step chart: a running total of roles and projects, rising from 1 in September 2025 to 12 in December 2026. The list beside it has every entry.">
     <defs>
-      <linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7af0ff" stop-opacity=".28"/><stop offset="1" stop-color="#7af0ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="area-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient>
       <clipPath id="drawn"><rect x="0" y="-10" width="0" height="${height + 20}"/></clipPath>
     </defs>
     ${[0, 4, 8, 12].map((n) => `<path class="grid" d="M${left} ${y(n)}H${right}"/><text x="${left - 8}" y="${y(n) + 4}" text-anchor="end">${n}</text>`).join("")}
@@ -146,8 +138,7 @@ for (const item of [...tape.children, ...tape.children]) {
   copy.setAttribute("aria-hidden", "true");
   tape.append(copy);
 }
-const pack = $(".pack");
-const collectibles = $$(".collect");
+const games = $$(".game");
 const plays = $$(".play");
 
 function onScroll() {
@@ -163,20 +154,13 @@ function onScroll() {
   setChart(calm ? points.length : progress);
   if (calm) return;
 
-  root.style.setProperty("--scroll", (scrollY / Math.max(1, root.scrollHeight - view)).toFixed(4));
   tape.style.setProperty("--tape", `${-((scrollY * 0.6) % (tape.scrollWidth / 3))}px`);
 
-  // Project cards: dealt out of a stack on wide screens, one by one on phones
-  const wide = innerWidth > 860;
-  const packTop = pack.offsetTop - scrollY;
-  collectibles.forEach((el, i) => {
-    const start = wide ? packTop : packTop + el.offsetTop - pack.offsetTop;
-    const settled = clamp((view - start) / (view * (wide ? 0.6 : 0.4)));
-    const left = (1 - settled) ** 2;
-    const side = i - 1;
-    el.style.setProperty("--deal-x", wide ? `${-side * 104 * left}%` : "0%");
-    el.style.setProperty("--deal-r", `${(wide ? side * 9 : 5) * left}deg`);
-    if (settled === 1 && !el.dataset.dealt) { el.dataset.dealt = "yes"; setTimeout(glint, i * 160, el); }
+  // Season results: rows slide in from alternating sides
+  games.forEach((game, i) => {
+    const top = game.offsetTop - scrollY;
+    const settled = clamp((view - top) / (view * 0.45));
+    game.style.setProperty("--slide", `${(i % 2 ? 1 : -1) * 28 * (1 - settled) ** 2}%`);
   });
 
   // Play diagram: three routes first, then the last leg to the goal

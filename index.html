@@ -38,7 +38,7 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">From pre-law to hackathon winner in 16 months.</h1>
         <p>I'm Sailaxman, a Government student at UT&nbsp;Austin. Along the way I've co-founded a startup, placed at three hackathons, launched a student founder club, and interned in law and politics.</p>
@@ -49,56 +49,54 @@
         </div>
       </div>
 
-      <div class="card-stage">
-        <div class="player-card" id="player-card" data-tilt="11">
-          <div class="card-inner">
-            <div class="face front" id="card-front">
-              <div class="panel">
-                <!-- The photo, then the foil, then the person cut from the same photo, so the foil sits behind them -->
-                <img class="scene" src="assets/scene.webp" width="1000" height="1400" fetchpriority="high" alt="Sailaxman Koppula in a burnt orange Longhorn pullover in front of the Golden Gate Bridge at sunset">
-                <span class="holo" aria-hidden="true"></span>
-                <img class="scene" src="assets/player.webp" width="1000" height="1400" alt="">
-                <p class="serial"><span>UT Austin</span><span>1 of 1</span></p>
-                <div class="nameplate">
-                  <p class="player-name">Sailaxman Koppula</p>
-                  <p>Government, class of 2028</p>
-                </div>
-              </div>
-              <span class="glint" aria-hidden="true"></span>
-            </div>
-
-            <div class="face back" id="card-back">
-              <div class="panel">
-                <!-- A basketball half court drawn like a circuit board -->
-                <svg class="court" viewBox="0 0 350 490" aria-hidden="true">
-                  <defs><linearGradient id="foil-line" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#7af0ff"/><stop offset=".35" stop-color="#6f8bff"/><stop offset=".6" stop-color="#c084ff"/><stop offset=".8" stop-color="#ff8fc7"/><stop offset="1" stop-color="#ffd98a"/>
-                  </linearGradient></defs>
-                  <g fill="none" stroke="url(#foil-line)" stroke-width="1.5">
-                    <path d="M25 52V95A150 150 0 0 0 325 95V52"/>
-                    <path d="M115 0V165H235V0"/><circle cx="175" cy="165" r="60"/>
-                    <circle cx="175" cy="42" r="13"/><path d="M145 26H205"/>
-                    <path d="M115 60H70L45 85V190L15 220V330"/><path d="M235 60H280L305 85V190L335 220V330"/>
-                    <path d="M115 110H85L65 130V260L40 285V400"/><path d="M235 110H265L285 130V260L310 285V400"/>
-                  </g>
-                  <g fill="url(#foil-line)"><circle cx="115" cy="60" r="4"/><circle cx="235" cy="60" r="4"/><circle cx="115" cy="110" r="4"/><circle cx="235" cy="110" r="4"/><circle cx="15" cy="334" r="4"/><circle cx="335" cy="334" r="4"/></g>
-                </svg>
-                <p class="player-name">Sailaxman Koppula</p>
-                <dl class="stats">
-                  <div><dt>Hackathons placed in</dt><dd>3</dd></div>
-                  <div><dt>Views on my tech content</dt><dd>500K+</dd></div>
-                  <div><dt>Voter conversations analyzed</dt><dd>1,000+</dd></div>
-                  <div><dt>Copyright cases at intake</dt><dd>800+</dd></div>
-                  <div><dt>People on Krowe's waitlist</dt><dd>112</dd></div>
-                  <div><dt>Members in the club I co-founded</dt><dd>102</dd></div>
-                </dl>
-                <p class="off-field">Off the clock: Ironman training, the Seahawks, basketball and Star Wars.</p>
-              </div>
-              <span class="glint" aria-hidden="true"></span>
-            </div>
+      <div class="lineup" data-build="builder">
+        <div class="backdrop" aria-hidden="true"><span class="slab"></span><span class="number">28</span></div>
+        <img class="player" src="assets/player.webp" width="900" height="1495" fetchpriority="high" alt="Sailaxman Koppula, smiling, in a burnt orange Longhorn pullover">
+        <div class="tabs" role="tablist" aria-label="Player builds">
+          <button role="tab" id="tab-builder" aria-controls="build-builder" aria-selected="true" data-build="builder"><b>82</b> Hackathon builder</button>
+          <button role="tab" id="tab-founder" aria-controls="build-founder" aria-selected="false" tabindex="-1" data-build="founder"><b>89</b> Founder</button>
+          <button role="tab" id="tab-strategist" aria-controls="build-strategist" aria-selected="false" tabindex="-1" data-build="strategist"><b>83</b> Strategist</button>
+          <button role="tab" id="tab-prospect" aria-controls="build-prospect" aria-selected="false" tabindex="-1" data-build="prospect"><b>65</b> Prospect</button>
+        </div>
+        <div class="builds">
+          <div class="build" role="tabpanel" id="build-builder" aria-labelledby="tab-builder">
+            <div class="overall"><p class="ovr"><b data-count>82</b> <span>overall</span></p><div><h2>Hackathon builder</h2><p>Three hackathons, three finishes</p></div></div>
+            <ul class="attrs">
+              <li style="--v:90"><p class="attr"><span>Ideas</span> <b data-count>90</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Came up with RevokeGraph, which took 2nd</p></li>
+              <li style="--v:88"><p class="attr"><span>Testing</span> <b data-count>88</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Ranked 6 bugs and scanned 174 dependencies on Grudge</p></li>
+              <li style="--v:92"><p class="attr"><span>User research</span> <b data-count>92</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Interviewed 20+ people in 40 minutes</p></li>
+              <li style="--v:58"><p class="attr"><span>Python</span> <b data-count>58</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">In training now</p></li>
+            </ul>
+          </div>
+          <div class="build" role="tabpanel" id="build-founder" aria-labelledby="tab-founder" hidden>
+            <div class="overall"><p class="ovr"><b data-count>89</b> <span>overall</span></p><div><h2>Founder</h2><p>Co-founded a startup and a founder club</p></div></div>
+            <ul class="attrs">
+              <li style="--v:88"><p class="attr"><span>Growth</span> <b data-count>88</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">112 waitlist users and 500K+ content views</p></li>
+              <li style="--v:90"><p class="attr"><span>Leadership</span> <b data-count>90</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Ran a 6-person growth team</p></li>
+              <li style="--v:86"><p class="attr"><span>Pitching</span> <b data-count>86</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Pitched 8 investors and accelerators</p></li>
+              <li style="--v:91"><p class="attr"><span>Community</span> <b data-count>91</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">102 club members in one semester</p></li>
+            </ul>
+          </div>
+          <div class="build" role="tabpanel" id="build-strategist" aria-labelledby="tab-strategist" hidden>
+            <div class="overall"><p class="ovr"><b data-count>83</b> <span>overall</span></p><div><h2>Strategist</h2><p>Law, politics and investing</p></div></div>
+            <ul class="attrs">
+              <li style="--v:87"><p class="attr"><span>Analysis</span> <b data-count>87</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">1,000+ voter conversations turned into targeting</p></li>
+              <li style="--v:84"><p class="attr"><span>Legal review</span> <b data-count>84</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">800+ copyright cases at intake</p></li>
+              <li style="--v:80"><p class="attr"><span>Valuation</span> <b data-count>80</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">3 models for a $2.5MM student fund</p></li>
+              <li style="--v:82"><p class="attr"><span>Fundraising</span> <b data-count>82</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Sourced 50+ potential limited partners</p></li>
+            </ul>
+          </div>
+          <div class="build" role="tabpanel" id="build-prospect" aria-labelledby="tab-prospect" hidden>
+            <div class="overall"><p class="ovr"><b data-count>65</b> <span>overall</span></p><div><h2>Space and defense prospect</h2><p>Where I may want to build next</p></div></div>
+            <ul class="attrs">
+              <li style="--v:82"><p class="attr"><span>Policy</span> <b data-count>82</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Government major at UT Austin</p></li>
+              <li style="--v:58"><p class="attr"><span>Python</span> <b data-count>58</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Learning alongside the hardware</p></li>
+              <li style="--v:35"><p class="attr"><span>Hardware</span> <b data-count>35</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Just started on the fundamentals</p></li>
+              <li style="--v:85"><p class="attr"><span>Endurance</span> <b data-count>85</b></p><div class="bar" aria-hidden="true"><i></i></div><p class="proof">Training for an Ironman</p></li>
+            </ul>
           </div>
         </div>
-        <button class="btn flip" type="button" hidden>Flip for stats</button>
+        <p class="scout">I scouted these ratings myself. The facts under them are real.</p>
       </div>
     </section>
 
@@ -117,63 +115,55 @@
 
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
-        <h2 id="projects-title">Three hackathons, three finishes</h2>
-        <p class="intro">All in December 2026, all built with teammates.</p>
-        <div class="pack">
-          <article class="collect gold" data-tilt="7">
-            <div class="collect-inner">
-              <div class="art"><img src="assets/grudge-card.webp" width="800" height="600" loading="lazy" decoding="async" alt="Grudge: a low-poly village where every character is named"></div>
-              <div class="collect-body">
-                <p class="place">1st place</p>
-                <h3>Grudge</h3>
-                <p class="event">Agentic AI Hackathon 2.0 SF</p>
-                <p>A memory layer for game characters. Insult the baker, restart the game, and her cousin the blacksmith still charges you double.</p>
-                <h4>How it works</h4>
-                <ol class="flow"><li>What you do is saved as an event in a Cognee knowledge graph</li><li>Gossip spreads along the ties between characters</li><li>Each character recalls only what they saw or were told</li><li>That memory sets their prices and replies</li></ol>
-                <h4>My part</h4>
-                <p>I owned release readiness: I break-tested the app, ranked 6 issues by severity, caught a core bug that was fixed before judging, and scanned 174 dependencies.</p>
-                <p class="stack">Python, FastAPI, MCP, Cognee</p>
-                <p class="links"><a href="https://github.com/Jynx-hub/grudge" target="_blank" rel="noopener noreferrer">Grudge code</a></p>
-              </div>
-              <span class="glint" aria-hidden="true"></span>
+        <h2 id="projects-title">Season results</h2>
+        <p class="intro">Three hackathons in December 2026, three finishes, all with teammates.</p>
+        <div class="games">
+          <article class="game first">
+            <div class="game-art"><img src="assets/grudge-card.webp" width="800" height="600" loading="lazy" decoding="async" alt="Grudge: a low-poly village where every character is named"><p class="place">1st</p></div>
+            <div class="game-main">
+              <h3>Grudge</h3>
+              <p class="event">Agentic AI Hackathon 2.0 SF</p>
+              <p>A memory layer for game characters. Insult the baker, restart the game, and her cousin the blacksmith still charges you double.</p>
+              <h4>My part</h4>
+              <p>I owned release readiness: I break-tested the app, ranked 6 issues by severity, caught a core bug that was fixed before judging, and scanned 174 dependencies.</p>
+              <p class="links"><a href="https://github.com/Jynx-hub/grudge" target="_blank" rel="noopener noreferrer">Grudge code</a></p>
+            </div>
+            <div class="game-tech">
+              <h4>How it works</h4>
+              <ol class="flow"><li>What you do is saved as an event in a Cognee knowledge graph</li><li>Gossip spreads along the ties between characters</li><li>Each character recalls only what they saw or were told</li><li>That memory sets their prices and replies</li></ol>
+              <p class="stack">Python, FastAPI, MCP, Cognee</p>
             </div>
           </article>
-
-          <article class="collect silver" data-tilt="7">
-            <div class="collect-inner">
-              <div class="art"><img src="assets/revokegraph-card.webp" width="800" height="600" loading="lazy" decoding="async" alt="RevokeGraph: a broken black key above an intact white key"></div>
-              <div class="collect-body">
-                <p class="place">2nd place</p>
-                <h3>RevokeGraph</h3>
-                <p class="event">Durable Agents Hack Day, San Francisco</p>
-                <p>When someone gets phished, this agent replaces every shared key they could read, and finishes the job even if it crashes halfway.</p>
-                <h4>How it works</h4>
-                <ol class="flow"><li>A permission graph query finds every exposed key</li><li>A model suggests the order, and a person approves</li><li>A durable workflow moves services to new keys one at a time</li><li>Idempotency keys stop a restarted step from applying twice</li></ol>
-                <h4>My part</h4>
-                <p>I researched the problem, came up with the idea and ran the demo.</p>
-                <p class="stack">Python, CrewAI, Neo4j, Diagrid</p>
-                <p class="links"><a href="https://revokegraph.vercel.app" target="_blank" rel="noopener noreferrer">RevokeGraph demo</a> <a href="https://github.com/anudeep-bonagiri/revokegraph" target="_blank" rel="noopener noreferrer">RevokeGraph code</a></p>
-              </div>
-              <span class="glint" aria-hidden="true"></span>
+          <article class="game second">
+            <div class="game-art"><img src="assets/revokegraph-card.webp" width="800" height="600" loading="lazy" decoding="async" alt="RevokeGraph: a broken black key above an intact white key"><p class="place">2nd</p></div>
+            <div class="game-main">
+              <h3>RevokeGraph</h3>
+              <p class="event">Durable Agents Hack Day, San Francisco</p>
+              <p>When someone gets phished, this agent replaces every shared key they could read, and finishes the job even if it crashes halfway.</p>
+              <h4>My part</h4>
+              <p>I researched the problem, came up with the idea and ran the demo.</p>
+              <p class="links"><a href="https://revokegraph.vercel.app" target="_blank" rel="noopener noreferrer">RevokeGraph demo</a> <a href="https://github.com/anudeep-bonagiri/revokegraph" target="_blank" rel="noopener noreferrer">RevokeGraph code</a></p>
+            </div>
+            <div class="game-tech">
+              <h4>How it works</h4>
+              <ol class="flow"><li>A permission graph query finds every exposed key</li><li>A model suggests the order, and a person approves</li><li>A durable workflow moves services to new keys one at a time</li><li>Idempotency keys stop a restarted step from applying twice</li></ol>
+              <p class="stack">Python, CrewAI, Neo4j, Diagrid</p>
             </div>
           </article>
-
-          <article class="collect bronze" data-tilt="7">
-            <div class="collect-inner">
-              <div class="art"><img src="assets/santa-card.webp" width="800" height="600" loading="lazy" decoding="async" alt="Santa in the Chat: a cartoon Santa in a round chat avatar"></div>
-              <div class="collect-body">
-                <p class="place">Finalist</p>
-                <h3>Santa in the Chat</h3>
-                <p class="event">Merry Shipmas 2026, Linq challenge</p>
-                <p>An iMessage bot that runs a whole Secret Santa swap by text, backed by 75 automated tests.</p>
-                <h4>How it works</h4>
-                <ol class="flow"><li>A webhook checks the signature on every incoming text</li><li>Fixed rules read plain English and typos, with no AI model</li><li>Versioned Postgres rows keep two people joining at once safe</li><li>The draw shuffles names, then falls back to a matching search</li></ol>
-                <h4>My part</h4>
-                <p>In the final 40 minutes I interviewed 20+ builders and judges, and we iterated 23+ times on what they told me.</p>
-                <p class="stack">Node.js, Linq iMessage API, Postgres</p>
-                <p class="links"><a href="https://santa-in-the-chat.vercel.app" target="_blank" rel="noopener noreferrer">Santa live site</a> <a href="https://github.com/anudeep-bonagiri/santa-in-the-chat" target="_blank" rel="noopener noreferrer">Santa code</a></p>
-              </div>
-              <span class="glint" aria-hidden="true"></span>
+          <article class="game finalist">
+            <div class="game-art"><img src="assets/santa-card.webp" width="800" height="600" loading="lazy" decoding="async" alt="Santa in the Chat: a cartoon Santa in a round chat avatar"><p class="place">Finalist</p></div>
+            <div class="game-main">
+              <h3>Santa in the Chat</h3>
+              <p class="event">Merry Shipmas 2026, Linq challenge</p>
+              <p>An iMessage bot that runs a whole Secret Santa swap by text, backed by 75 automated tests.</p>
+              <h4>My part</h4>
+              <p>In the final 40 minutes I interviewed 20+ builders and judges, and we iterated 23+ times on what they told me.</p>
+              <p class="links"><a href="https://santa-in-the-chat.vercel.app" target="_blank" rel="noopener noreferrer">Santa live site</a> <a href="https://github.com/anudeep-bonagiri/santa-in-the-chat" target="_blank" rel="noopener noreferrer">Santa code</a></p>
+            </div>
+            <div class="game-tech">
+              <h4>How it works</h4>
+              <ol class="flow"><li>A webhook checks the signature on every incoming text</li><li>Fixed rules read plain English and typos, with no AI model</li><li>Versioned Postgres rows keep two people joining at once safe</li><li>The draw shuffles names, then falls back to a matching search</li></ol>
+              <p class="stack">Node.js, Linq iMessage API, Postgres</p>
             </div>
           </article>
         </div>
@@ -189,7 +179,7 @@
 
     <section class="experience" id="experience" aria-labelledby="experience-title">
       <div class="wrap">
-        <h2 id="experience-title">Sixteen months on the board</h2>
+        <h2 id="experience-title">Career mode</h2>
         <p class="intro">Every role I started and project I shipped, from September 2025 to December 2026.</p>
         <div class="run">
           <figure class="chart" hidden>

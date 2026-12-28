@@ -1,6 +1,6 @@
 # Sailaxman Koppula, portfolio
 
-A one-page personal portfolio with a dark, foil trading-card theme. Plain HTML, CSS and a small script, with no framework and no build step.
+A one-page personal portfolio styled like the player screen in a sports video game. Plain HTML, CSS and a small script, with no framework and no build step.
 
 ## Files
 
@@ -8,9 +8,9 @@ A one-page personal portfolio with a dark, foil trading-card theme. Plain HTML, 
 | --- | --- |
 | `index.html` | All page content |
 | `styles.css` | All styles. Colors and fonts are set at the top |
-| `script.js` | Card flip and glimmer, mouse tilt, and everything that follows the scroll: highlights tape, project cards, chart and play diagram |
-| `favicon.svg` | Mini trading card icon |
-| `assets/` | Card photo (`scene.webp`) and the same photo with the background removed (`player.webp`), so the foil can sit between them, project images, link-preview image and font |
+| `script.js` | Player builds and rating count-up, highlights tape, project rows, chart and play diagram |
+| `favicon.svg` | Player icon |
+| `assets/` | Player photo with the background removed (`player.webp`), project images, link-preview image and font |
 
 The font is Saira, under the SIL Open Font License. Visitors who ask for reduced motion get a still version of the page.
 
@@ -32,5 +32,6 @@ vercel --prod # production
 
 - Keep every fact and number in line with the current resume.
 - Don't add a phone number, home address or city.
-- The numbers on the back of the card are in `index.html` under `class="stats"`. Most also appear in the highlights tape and the experience list, so change every copy.
+- The four player builds are in `index.html` under `class="builds"`. To change a rating, edit both the number and its `--v` value, then set the overall to the average of the four ratings, in the build and in its tab.
+- Ratings are self-assessed. The fact under each one must be true.
 - The chart reads `data-month` and `data-total` from each item in the experience list. To add a role, add an item with the new running total. If the total passes 12 or the date passes December 2026, also update the chart scale in `drawChart()`.
